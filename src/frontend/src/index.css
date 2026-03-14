@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/JetBrainsMono.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    /* Cyberpunk dark theme */
+    --background: 0.12 0.01 270;
+    --foreground: 0.92 0.04 140;
+
+    --card: 0.14 0.015 270;
+    --card-foreground: 0.92 0.04 140;
+
+    --popover: 0.14 0.015 270;
+    --popover-foreground: 0.92 0.04 140;
+
+    --primary: 0.82 0.22 140;
+    --primary-foreground: 0.1 0.01 270;
+
+    --secondary: 0.18 0.02 270;
+    --secondary-foreground: 0.85 0.04 140;
+
+    --muted: 0.18 0.015 270;
+    --muted-foreground: 0.55 0.04 140;
+
+    --accent: 0.72 0.28 340;
+    --accent-foreground: 0.1 0.01 270;
+
+    --destructive: 0.65 0.25 25;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.22 0.03 270;
+    --input: 0.22 0.03 270;
+    --ring: 0.82 0.22 140;
+
+    --radius: 0.5rem;
+
+    --chart-1: 0.82 0.22 140;
+    --chart-2: 0.72 0.28 340;
+    --chart-3: 0.75 0.2 200;
+    --chart-4: 0.85 0.22 80;
+    --chart-5: 0.65 0.22 30;
+
+    --sidebar: 0.12 0.01 270;
+    --sidebar-foreground: 0.92 0.04 140;
+    --sidebar-primary: 0.82 0.22 140;
+    --sidebar-primary-foreground: 0.1 0.01 270;
+    --sidebar-accent: 0.18 0.02 270;
+    --sidebar-accent-foreground: 0.85 0.04 140;
+    --sidebar-border: 0.22 0.03 270;
+    --sidebar-ring: 0.82 0.22 140;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Bricolage Grotesque", sans-serif;
+  }
+}
+
+/* Scanline overlay effect */
+.scanlines::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.15) 2px,
+    rgba(0, 0, 0, 0.15) 4px
+  );
+  pointer-events: none;
+  z-index: 10;
+  border-radius: inherit;
+}
+
+/* Neon glow effects */
+.neon-green {
+  text-shadow: 0 0 10px oklch(0.82 0.22 140 / 0.8), 0 0 20px
+    oklch(0.82 0.22 140 / 0.5), 0 0 40px oklch(0.82 0.22 140 / 0.3);
+}
+
+.neon-pink {
+  text-shadow: 0 0 10px oklch(0.72 0.28 340 / 0.8), 0 0 20px
+    oklch(0.72 0.28 340 / 0.5);
+}
+
+.neon-border-green {
+  box-shadow: 0 0 8px oklch(0.82 0.22 140 / 0.4), 0 0 20px
+    oklch(0.82 0.22 140 / 0.2), inset 0 0 8px oklch(0.82 0.22 140 / 0.1);
+}
+
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 0.7;
+  }
+  94% {
+    opacity: 1;
+  }
+  96% {
+    opacity: 0.9;
+  }
+  97% {
+    opacity: 1;
+  }
+}
+
+.flicker {
+  animation: flicker 6s infinite;
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 8px oklch(0.82 0.22 140 / 0.4), 0 0 20px
+      oklch(0.82 0.22 140 / 0.2);
+  }
+  50% {
+    box-shadow: 0 0 16px oklch(0.82 0.22 140 / 0.7), 0 0 40px
+      oklch(0.82 0.22 140 / 0.4);
+  }
+}
+
+.pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
